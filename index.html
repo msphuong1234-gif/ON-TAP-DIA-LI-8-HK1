@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>50 câu trắc nghiệm Địa lí 8</title>
+<style>
+:root{
+  --bg:#eef4f1; --card:#ffffff; --ink:#17302b; --muted:#5c726c; --line:#d7e4de;
+  --teal:#0e7c66; --teal-dark:#0a5c4c; --teal-soft:#e2f2ec; --amber:#e8a13a;
+  --good:#178a4c; --good-bg:#e3f5e9; --bad:#c0392b; --bad-bg:#fdecea;
+  --chip:#ffffff; --shadow:0 6px 24px rgba(14,60,50,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0e1715;--card:#182420;--ink:#e8f2ee;--muted:#a7beb5;--line:#2b3f38;
+  --teal:#2fbfa0;--teal-dark:#2fbfa0;--teal-soft:#17352d;--amber:#f0b45c;
+  --good:#4ade80;--good-bg:#14301f;--bad:#f87171;--bad-bg:#3a1d1d;--chip:#182420;
+  --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 48px}
+header{margin:4px 2px 14px}
+h1{font-size:clamp(24px,5.5vw,34px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h1 .hl{color:var(--teal)}
+.sub{color:var(--muted);font-size:15px;line-height:1.5;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.chip{min-height:44px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--chip);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.chip small{font-weight:500;color:var(--muted)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.on small{color:#d8f3ea}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14.5px;color:var(--muted);margin:2px 2px 8px}
+.stats b{color:var(--ink);font-size:16px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:99px;transition:width .35s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.badge{background:var(--teal-soft);color:var(--teal-dark);font-weight:700;font-size:13px;
+  padding:5px 11px;border-radius:999px}
+.qnum{color:var(--muted);font-size:13.5px;font-weight:600}
+.qtext{font-size:clamp(18px,4.6vw,21px);font-weight:700;line-height:1.45;margin:0 0 14px}
+.visual{margin:0 0 16px;border:1px solid var(--line);border-radius:14px;padding:10px 6px 4px;background:var(--card)}
+.visual svg{width:100%;height:auto;display:block}
+.visual figcaption{font-size:13px;color:var(--muted);text-align:center;padding:4px 8px 8px;line-height:1.45}
+.datagrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 6px 10px}
+.datagrid div{background:var(--teal-soft);border-radius:9px;padding:6px 2px;text-align:center;font-size:12.5px;line-height:1.4}
+.datagrid b{display:block;font-size:12px;color:var(--teal-dark)}
+.datagrid .t{color:#c96a12;font-weight:700}.datagrid .r{color:#1d6fb8;font-weight:700}
+@media (prefers-color-scheme: dark){.datagrid .t{color:#f0b45c}.datagrid .r{color:#7cc4f5}}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:56px;
+  padding:13px 15px;border-radius:14px;border:1.8px solid var(--line);background:var(--card);
+  color:var(--ink);font:inherit;font-size:16px;line-height:1.45;cursor:pointer}
+.opt .letter{flex:0 0 30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);
+  font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14.5px;margin-top:1px}
+.opt:not(:disabled):hover{border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .letter{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .letter{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.feedback{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:15px;line-height:1.55;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--good-bg);border:1px solid var(--good)}
+.feedback.no{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback b.ttl{display:block;font-size:16px;margin-bottom:3px}
+.nav{display:flex;gap:10px;margin-top:16px}
+.btn{min-height:50px;padding:11px 18px;border-radius:13px;border:1.8px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;flex:1}
+.btn:disabled{opacity:.45;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tools .btn{flex:1;min-width:150px}
+.panel{display:none;margin-top:16px;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow);padding:18px}
+.panel.show{display:block}
+.panel h2{margin:0 0 10px;font-size:19px}
+.panel p{color:var(--muted);line-height:1.55;margin:6px 0}
+.wrongitem{border-top:1px solid var(--line);padding:11px 0;font-size:15px;line-height:1.55}
+.wrongitem:first-of-type{border-top:none}
+.wrongitem .wq{font-weight:700}
+.wrongitem .wa{color:var(--good);font-weight:700}
+.wrongitem .wy{color:var(--bad)}
+.gridnums{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.gridnums button{width:42px;height:42px;border-radius:11px;border:1.6px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.gridnums button.cur{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+.gridnums button.ok{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.gridnums button.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.done{margin-top:16px;border-radius:16px;padding:16px;background:var(--teal-soft);
+  border:1.5px solid var(--teal);font-size:16px;line-height:1.6;display:none}
+.done.show{display:block}
+footer{color:var(--muted);font-size:13px;line-height:1.6;margin:22px 4px 0}
+@media (max-width:560px){
+  .card{padding:16px 13px}
+  .datagrid{grid-template-columns:repeat(4,1fr)}
+  .opt{font-size:15.5px;padding:12px}
+  .filters{display:grid;grid-template-columns:1fr 1fr}
+  .chip{font-size:14px;padding:8px 10px;text-align:left;line-height:1.35}
+  .chip small{display:block}
+  .chip:first-child{grid-column:1/-1;text-align:center}
+  .chip:first-child small{display:inline}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Địa lí 8 — <span class="hl">50 câu trắc nghiệm</span> ôn cuối học kì 1</h1>
+    <p class="sub">Bám 4 câu đề cương, nội dung SGK Lịch sử và Địa lí 8 (Kết nối tri thức) phần Địa lí. Bấm vào phương án để xem đúng/sai và giải thích ngay.</p>
+  </header>
+
+  <div class="filters" id="filters" role="tablist" aria-label="Chọn phạm vi ôn"></div>
+
+  <div class="stats" id="stats"></div>
+  <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+
+  <main class="card" id="card"></main>
+
+  <div class="done" id="done"></div>
+
+  <div class="tools">
+    <button class="btn" id="btnWrong" type="button">Danh sách câu sai</button>
+    <button class="btn" id="btnGrid" type="button">Bảng câu hỏi</button>
+    <button class="btn" id="btnReset" type="button">Làm lại từ đầu</button>
+  </div>
+
+  <section class="panel" id="wrongPanel"></section>
+  <section class="panel" id="gridPanel">
+    <h2>Bảng câu hỏi</h2>
+    <p>Bấm số để nhảy tới câu. Xanh = đúng, đỏ = sai.</p>
+    <div class="gridnums" id="gridnums"></div>
+  </section>
+
+  <footer>Phân bổ: Câu 1 đề cương (vị trí địa lí) 12 câu · Câu 2 (biểu đồ Hà Nội) 10 câu · Câu 3 (khí hậu) 14 câu · Câu 4 (ba hệ thống sông) 14 câu.</footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- Dữ liệu biểu đồ Hà Nội (đề cương Câu 2) ---------- */
+var TEMP=[16.6,17.7,20.3,24.2,27.6,29.3,29.4,28.7,27.7,25.3,21.9,18.3];
+var RAIN=[22.5,24.6,47.0,91.8,185.4,253.3,280.1,309.4,228.3,140.7,66.7,20.2];
+function fmt(n){return n.toFixed(1).replace(".",",");}
+
+/* ---------- 50 câu hỏi: g = câu đề cương, a = chỉ số đáp án đúng (0=A) ---------- */
+var Q=[
+/* Câu 1 đề cương — vị trí địa lí (12 câu) */
+{g:1,q:"Việt Nam nằm ở khu vực nào của châu Á?",o:["Đông Á, phía đông lục địa châu Á","Đông Nam Á, phía đông Đông Nam Á lục địa","Nam Á, phía nam dãy Hi-ma-lay-a","Đông Nam Á hải đảo, giữa các đảo lớn"],a:1,e:"SGK Bài 1: Việt Nam ở Đông Nam Á, trên bán đảo Đông Dương, phía đông của Đông Nam Á lục địa."},
+{g:1,q:"Việt Nam nằm trên bán đảo nào?",o:["Bán đảo Đông Dương","Bán đảo Mã Lai","Bán đảo Triều Tiên","Bán đảo Ấn Độ"],a:0,e:"Việt Nam nằm trên bán đảo Đông Dương cùng Lào và Cam-pu-chia."},
+{g:1,q:"Toạ độ địa lí phần đất liền của Việt Nam theo vĩ độ là:",o:["8°30′N – 23°23′N, hoàn toàn ở bán cầu Nam","6°30′B – 23°23′B, hoàn toàn ở bán cầu Bắc","8°30′B – 25°23′B, hoàn toàn ở bán cầu Bắc","8°30′B – 23°23′B, hoàn toàn ở bán cầu Bắc"],a:3,e:"Phần đất liền kéo dài từ 8°30′B đến 23°23′B, hoàn toàn nằm trong bán cầu Bắc, thuộc vùng nội chí tuyến."},
+{g:1,q:"Toạ độ địa lí phần đất liền của Việt Nam theo kinh độ là:",o:["100°09′Đ – 109°28′Đ","102°09′Đ – 107°28′Đ","102°09′Đ – 109°28′Đ","102°09′T – 109°28′T"],a:2,e:"Kinh độ phần đất liền từ 102°09′Đ đến 109°28′Đ."},
+{g:1,q:"Phía bắc, phần đất liền Việt Nam giáp với nước nào?",o:["Trung Quốc","Lào","Cam-pu-chia","Thái Lan"],a:0,v:"map",e:"Phía bắc Việt Nam giáp Trung Quốc; phía tây giáp Lào và Cam-pu-chia."},
+{g:1,q:"Phía tây, phần đất liền Việt Nam giáp với các nước nào?",o:["Trung Quốc và Lào","Lào và Thái Lan","Cam-pu-chia và Thái Lan","Lào và Cam-pu-chia"],a:3,v:"map",e:"Phía tây Việt Nam giáp Lào và Cam-pu-chia."},
+{g:1,q:"Phía đông và phía nam, Việt Nam giáp với vùng biển nào?",o:["Vịnh Thái Lan","Biển Đông","Biển Hoa Đông","Ấn Độ Dương"],a:1,v:"map",e:"Phía đông và phía nam Việt Nam giáp Biển Đông, với đường bờ biển dài 3 260 km."},
+{g:1,q:"Diện tích phần đất liền của Việt Nam là khoảng:",o:["Hơn 231,3 nghìn km²","Hơn 301,3 nghìn km²","Hơn 331,3 nghìn km²","Hơn 361,3 nghìn km²"],a:2,e:"Diện tích đất liền hơn 331,3 nghìn km²; biên giới trên đất liền dài hơn 4 600 km."},
+{g:1,q:"Vùng biển Việt Nam có diện tích khoảng bao nhiêu, so với đất liền?",o:["Khoảng 0,5 triệu km², gấp hơn 1,5 lần đất liền","Khoảng 0,8 triệu km², gấp hơn 2 lần đất liền","Khoảng 1,5 triệu km², gấp hơn 4 lần đất liền","Khoảng 1 triệu km², gấp hơn 3 lần đất liền"],a:3,e:"Vùng biển khoảng 1 triệu km², gấp hơn 3 lần diện tích đất liền, chiếm gần 30% diện tích Biển Đông."},
+{g:1,q:"Đường bờ biển Việt Nam dài bao nhiêu, kéo dài từ đâu đến đâu?",o:["3 260 km, từ Quảng Ninh đến An Giang","2 260 km, từ Quảng Ninh đến Cà Mau","3 260 km, từ Hải Phòng đến Kiên Giang","3 620 km, từ Quảng Ninh đến An Giang"],a:0,v:"map",e:"Bờ biển dài 3 260 km, từ Quảng Ninh đến An Giang."},
+{g:1,q:"Hai quần đảo Hoàng Sa và Trường Sa lần lượt thuộc tỉnh/thành phố nào?",o:["Hoàng Sa thuộc Khánh Hoà, Trường Sa thuộc Đà Nẵng","Hoàng Sa thuộc Quảng Ngãi, Trường Sa thuộc Bình Thuận","Hoàng Sa thuộc Đà Nẵng, Trường Sa thuộc Khánh Hoà","Hoàng Sa thuộc Đà Nẵng, Trường Sa thuộc Ninh Thuận"],a:2,v:"map",e:"Quần đảo Hoàng Sa thuộc thành phố Đà Nẵng, quần đảo Trường Sa thuộc tỉnh Khánh Hoà."},
+{g:1,q:"Ý nghĩa nổi bật của vị trí địa lí Việt Nam đối với tự nhiên và giao lưu là:",o:["Thiên nhiên ôn đới khô, ít chịu ảnh hưởng của biển, giao lưu chủ yếu bằng đường bộ","Thiên nhiên nhiệt đới ẩm gió mùa, chịu ảnh hưởng sâu sắc của biển; thuận lợi giao lưu quốc tế","Thiên nhiên cận nhiệt khô, phân hoá đơn giản; khó giao lưu với các nước trong khu vực","Thiên nhiên nhiệt đới khô, chịu ảnh hưởng của lục địa; giao lưu chủ yếu với Đông Á"],a:1,e:"Vị trí làm thiên nhiên mang tính nhiệt đới ẩm gió mùa, chịu ảnh hưởng sâu sắc của biển, phân hoá đa dạng; nước ta nằm trên ngã tư đường hàng hải, hàng không quốc tế, là cầu nối Đông Nam Á lục địa với hải đảo."},
+/* Câu 2 đề cương — biểu đồ Hà Nội (10 câu) */
+{g:2,q:"Dựa vào biểu đồ, nhiệt độ trung bình năm của Hà Nội được tính và có kết quả là:",o:["Cộng nhiệt độ 12 tháng rồi chia cho 10, được khoảng 28,7 °C","Lấy nhiệt độ tháng nóng nhất trừ tháng lạnh nhất, được 12,8 °C","Cộng nhiệt độ 12 tháng rồi chia cho 12, được khoảng 23,9 °C","Cộng nhiệt độ 12 tháng rồi chia cho 12, được khoảng 25,9 °C"],a:2,v:"chart",e:"Tổng nhiệt độ 12 tháng = 287,0 °C; 287,0 : 12 ≈ 23,9 °C."},
+{g:2,q:"Dựa vào biểu đồ, tổng lượng mưa trong năm của Hà Nội là:",o:["1 670,0 mm","1 570,0 mm","1 760,0 mm","1 670,0 cm"],a:0,v:"chart",e:"Cộng lượng mưa 12 tháng: 22,5 + 24,6 + 47,0 + 91,8 + 185,4 + 253,3 + 280,1 + 309,4 + 228,3 + 140,7 + 66,7 + 20,2 = 1 670,0 mm."},
+{g:2,q:"Theo biểu đồ, tháng nóng nhất ở Hà Nội là tháng nào, nhiệt độ bao nhiêu?",o:["Tháng 6, nhiệt độ 29,3 °C","Tháng 8, nhiệt độ 28,7 °C","Tháng 5, nhiệt độ 27,6 °C","Tháng 7, nhiệt độ 29,4 °C"],a:3,v:"chart",e:"Cột nhiệt độ cao nhất là tháng 7 với 29,4 °C (tháng 6 là 29,3 °C)."},
+{g:2,q:"Theo biểu đồ, tháng lạnh nhất ở Hà Nội là tháng nào, nhiệt độ bao nhiêu?",o:["Tháng 12, nhiệt độ 18,3 °C","Tháng 1, nhiệt độ 16,6 °C","Tháng 2, nhiệt độ 17,7 °C","Tháng 11, nhiệt độ 21,9 °C"],a:1,v:"chart",e:"Cột nhiệt độ thấp nhất là tháng 1 với 16,6 °C."},
+{g:2,q:"Theo biểu đồ, tháng mưa nhiều nhất ở Hà Nội là tháng nào, lượng mưa bao nhiêu?",o:["Tháng 8, lượng mưa 309,4 mm","Tháng 7, lượng mưa 280,1 mm","Tháng 6, lượng mưa 253,3 mm","Tháng 9, lượng mưa 228,3 mm"],a:0,v:"chart",e:"Điểm cao nhất của đường lượng mưa là tháng 8 với 309,4 mm."},
+{g:2,q:"Theo biểu đồ, tháng mưa ít nhất ở Hà Nội là tháng nào, lượng mưa bao nhiêu?",o:["Tháng 1, lượng mưa 22,5 mm","Tháng 2, lượng mưa 24,6 mm","Tháng 12, lượng mưa 20,2 mm","Tháng 11, lượng mưa 66,7 mm"],a:2,v:"chart",e:"Điểm thấp nhất của đường lượng mưa là tháng 12 với 20,2 mm."},
+{g:2,q:"Biên độ nhiệt năm của Hà Nội (chênh lệch tháng nóng nhất và tháng lạnh nhất) là:",o:["10,8 °C","12,8 °C","13,8 °C","12,2 °C"],a:1,v:"chart",e:"29,4 °C (tháng 7) − 16,6 °C (tháng 1) = 12,8 °C."},
+{g:2,q:"Từ biểu đồ, mưa ở Hà Nội tập trung chủ yếu vào khoảng thời gian nào?",o:["Tháng 11 đến tháng 4 năm sau","Tháng 1 đến tháng 6","Tháng 9 đến tháng 2 năm sau","Tháng 5 đến tháng 10"],a:3,v:"chart",e:"Từ tháng 5 đến tháng 10 lượng mưa đều cao (140,7–309,4 mm/tháng); các tháng còn lại mưa ít — đó là mùa mưa trùng mùa gió mùa hạ."},
+{g:2,q:"Từ biểu đồ, thời gian mưa ít (mùa khô tương đối) ở Hà Nội là:",o:["Tháng 5 đến tháng 10","Tháng 6 đến tháng 9","Tháng 11 đến tháng 4 năm sau","Tháng 3 đến tháng 8"],a:2,v:"chart",e:"Từ tháng 11 đến tháng 4 lượng mưa thấp (20,2–91,8 mm/tháng), trùng mùa gió mùa đông."},
+{g:2,q:"Nhận xét nào đúng về biểu đồ nhiệt độ và lượng mưa của Hà Nội?",o:["Tháng nóng nhất là tháng 7, tháng mưa nhiều nhất là tháng 8","Tháng nóng nhất là tháng 8, tháng mưa nhiều nhất là tháng 7","Nhiệt độ và lượng mưa đều cao nhất vào tháng 6","Mưa nhiều nhất vào mùa đông, ít nhất vào mùa hạ"],a:0,v:"chart",e:"Nhiệt độ cao nhất tháng 7 (29,4 °C), lượng mưa cao nhất tháng 8 (309,4 mm); mưa tập trung mùa hạ."},
+/* Câu 3 đề cương — khí hậu (14 câu) */
+{g:3,q:"Tính chất chung của khí hậu Việt Nam là:",o:["Ôn đới gió mùa, khô và lạnh quanh năm","Nhiệt đới gió mùa ẩm","Cận nhiệt đới khô, mưa ít quanh năm","Nhiệt đới khô, gió mùa yếu"],a:1,e:"Khí hậu Việt Nam mang tính chất nhiệt đới gió mùa ẩm, phân hoá đa dạng (SGK Bài 4)."},
+{g:3,q:"Tính chất nhiệt đới của khí hậu nước ta thể hiện trước hết ở đặc điểm nào?",o:["Nằm ngoài chí tuyến, bức xạ mặt trời nhỏ","Chỉ một lần mặt trời lên thiên đỉnh trong năm","Nhiệt độ trung bình năm dưới 20 °C ở đồng bằng","Nằm trong vùng nội chí tuyến, bức xạ lớn, hai lần mặt trời lên thiên đỉnh"],a:3,e:"Việt Nam nằm trong vùng nội chí tuyến, nhận lượng bức xạ mặt trời lớn, có hai lần mặt trời lên thiên đỉnh trong năm."},
+{g:3,q:"Nhiệt độ trung bình năm trên cả nước có đặc điểm:",o:["Trên 20 °C (trừ vùng núi cao), tăng dần từ bắc vào nam","Dưới 20 °C ở đồng bằng, giảm dần từ bắc vào nam","Trên 25 °C ở mọi nơi, kể cả vùng núi cao","Khoảng 15 °C, không thay đổi theo vĩ độ"],a:0,e:"Nhiệt độ trung bình năm trên 20 °C, trừ vùng núi cao, và tăng dần từ bắc vào nam."},
+{g:3,q:"Tính chất ẩm của khí hậu Việt Nam thể hiện ở số liệu nào?",o:["Độ ẩm khoảng 60%, lượng mưa 800–1 000 mm/năm","Độ ẩm trên 90%, lượng mưa 3 000–3 500 mm/năm","Độ ẩm trên 80%, lượng mưa 1 500–2 000 mm/năm","Độ ẩm khoảng 70%, lượng mưa 1 000–1 200 mm/năm"],a:2,e:"Độ ẩm không khí trên 80%, lượng mưa trung bình 1 500–2 000 mm/năm."},
+{g:3,q:"Gió mùa đông ở nước ta hoạt động vào thời gian nào, theo hướng nào?",o:["Tháng 5–10, hướng tây nam","Tháng 11–4, hướng tây nam","Tháng 5–10, hướng đông bắc","Tháng 11–4, hướng đông bắc"],a:3,e:"Gió mùa đông hoạt động từ tháng 11 đến tháng 4 năm sau, thổi theo hướng đông bắc."},
+{g:3,q:"Gió mùa đông tác động đến miền Bắc nước ta như thế nào?",o:["Gây mùa đông lạnh, đầu mùa khô, cuối mùa ẩm","Gây mùa đông nóng ẩm, mưa nhiều suốt mùa","Gây mùa đông ấm, khô nóng như gió phơn","Hầu như không ảnh hưởng, trời nóng quanh năm"],a:0,e:"Ở miền Bắc, gió mùa đông bắc gây mùa đông lạnh, đầu mùa khô, cuối mùa ẩm (mưa phùn)."},
+{g:3,q:"Từ dãy Bạch Mã trở vào nam, gió mùa đông biểu hiện như thế nào?",o:["Vẫn gây rét đậm kéo dài như miền Bắc","Suy yếu thành gió Tín phong, gây mưa ở ven biển Nam Trung Bộ; Tây Nguyên và Nam Bộ nóng, khô","Đổi hướng thành gió tây nam, gây mưa lớn ở Nam Bộ","Gây bão và mưa lớn trên diện rộng ở Nam Bộ"],a:1,e:"Nam Bạch Mã, gió mùa đông suy yếu thành Tín phong, gây mưa cho ven biển Nam Trung Bộ, còn Tây Nguyên và Nam Bộ nóng, khô."},
+{g:3,q:"Gió mùa hạ ở nước ta hoạt động vào thời gian nào, theo hướng nào?",o:["Tháng 11–4, hướng đông bắc","Tháng 11–4, hướng tây nam","Tháng 5–10, hướng tây nam","Tháng 5–10, hướng đông bắc"],a:2,e:"Gió mùa hạ hoạt động từ tháng 5 đến tháng 10, thổi theo hướng tây nam."},
+{g:3,q:"Đầu mùa hạ, gió mùa tây nam gây thời tiết gì cho Nam Bộ và Tây Nguyên?",o:["Mưa lớn, mở đầu mùa mưa","Khô nóng kéo dài, ít mưa","Lạnh và khô, có sương muối","Mưa phùn ẩm ướt kéo dài"],a:0,e:"Đầu mùa hạ, gió mùa tây nam gây mưa lớn cho Nam Bộ và Tây Nguyên."},
+{g:3,q:"Khi gió mùa tây nam vượt dãy Trường Sơn, sườn đông (đồng bằng ven biển miền Trung) có thời tiết:",o:["Mưa lớn kéo dài, lũ quét","Lạnh ẩm, mưa phùn","Ôn hoà, mưa vừa đều","Khô nóng (gió phơn, gió Lào)"],a:3,e:"Gió tây nam vượt Trường Sơn trở nên khô nóng ở sườn đông — hiện tượng phơn, thường gọi là gió Lào."},
+{g:3,q:"Giữa và cuối mùa hạ, thời tiết ở nước ta thường như thế nào?",o:["Lạnh, khô, ít mưa","Nóng ẩm, mưa nhiều, thường có bão","Ôn hoà, khô ráo, ít bão","Lạnh ẩm, mưa phùn kéo dài"],a:1,e:"Giữa và cuối mùa hạ, thời tiết nóng ẩm, mưa nhiều và thường xuất hiện bão."},
+{g:3,q:"Ranh giới giữa hai miền khí hậu Bắc và Nam của nước ta là:",o:["Dãy Hoàng Liên Sơn","Dãy Trường Sơn Bắc","Dãy Bạch Mã","Sông Gianh (Quảng Bình)"],a:2,e:"Dãy Bạch Mã là ranh giới giữa miền khí hậu phía Bắc và miền khí hậu phía Nam."},
+{g:3,q:"Khí hậu nước ta phân hoá theo những hướng nào?",o:["Chỉ phân hoá theo vĩ độ từ bắc vào nam","Chỉ phân hoá theo độ cao của địa hình","Chỉ phân hoá giữa đất liền và hải đảo","Bắc–nam, đông–tây (đón gió/khuất gió) và theo độ cao"],a:3,e:"Khí hậu phân hoá bắc–nam, đông–tây (sườn đón gió mưa nhiều, sườn khuất gió khô) và theo độ cao."},
+{g:3,q:"So sánh đúng về hai miền khí hậu Bắc và Nam là:",o:["Bắc: đông lạnh ít mưa, hạ nóng ẩm mưa nhiều; Nam: nóng ẩm quanh năm, mùa mưa và mùa khô rõ rệt","Bắc: nóng ẩm quanh năm; Nam: đông lạnh ít mưa, hạ nóng ẩm mưa nhiều","Cả hai miền đều có mùa đông lạnh và mùa hạ khô nóng","Cả hai miền đều nóng quanh năm, không có mùa khô"],a:0,e:"Miền Bắc có mùa đông lạnh ít mưa, mùa hạ nóng ẩm mưa nhiều; miền Nam nóng ẩm quanh năm với mùa mưa, mùa khô rõ rệt."},
+/* Câu 4 đề cương — ba hệ thống sông (14 câu) */
+{g:4,q:"Mạng lưới sông ngòi Việt Nam có đặc điểm về số lượng là:",o:["Khoảng 1 360 sông dài trên 10 km","Khoảng 2 060 sông dài trên 10 km","Khoảng 3 260 sông dài trên 10 km","Khoảng 2 360 sông dài trên 10 km"],a:3,e:"Sông ngòi dày đặc với khoảng 2 360 sông dài trên 10 km (SGK Bài 6)."},
+{g:4,q:"Sông ngòi Việt Nam chảy chủ yếu theo các hướng nào?",o:["Đông bắc – tây nam và vòng cung","Tây bắc – đông nam và vòng cung","Tây – đông và bắc – nam","Tây nam – đông bắc và vòng cung"],a:2,e:"Hai hướng chính của sông ngòi nước ta là tây bắc – đông nam và vòng cung."},
+{g:4,q:"Chế độ nước sông ngòi Việt Nam nói chung có đặc điểm:",o:["Mùa lũ chiếm khoảng 30–40% lượng nước năm","Mùa lũ chiếm khoảng 70–80% lượng nước năm","Nước sông điều hoà, không có mùa lũ rõ rệt","Mùa cạn chiếm khoảng 70–80% lượng nước năm"],a:1,e:"Chế độ nước theo mùa: mùa lũ chiếm 70–80% lượng nước năm; tổng lượng nước hơn 800 tỉ m³, phù sa khoảng 200 triệu tấn/năm."},
+{g:4,q:"Hệ thống sông Hồng là hệ thống sông lớn thứ mấy ở Việt Nam?",o:["Lớn thứ hai, sau hệ thống sông Mê Công","Lớn nhất cả nước","Lớn thứ ba, sau Mê Công và Đồng Nai","Lớn thứ hai, sau hệ thống sông Thu Bồn"],a:0,e:"Sông Hồng là hệ thống sông lớn thứ hai cả nước, sau hệ thống sông Mê Công."},
+{g:4,q:"Dòng chính sông Hồng trên lãnh thổ Việt Nam dài bao nhiêu, hai phụ lưu lớn là sông nào?",o:["456 km; phụ lưu là sông Đà và sông Lô","556 km; phụ lưu là sông Đà và sông Lô","556 km; phụ lưu là sông Mã và sông Cả","656 km; phụ lưu là sông Đà và sông Chảy"],a:1,v:"hong",e:"Dòng chính sông Hồng ở Việt Nam dài 556 km, hai phụ lưu lớn là sông Đà và sông Lô."},
+{g:4,q:"Mạng lưới sông Hồng có dạng hình gì, các sông hội tụ ở đâu?",o:["Hình lông chim, hội tụ ở Việt Trì (Phú Thọ)","Hình nan quạt, hội tụ ở Hà Nội","Hình nan quạt, hội tụ ở Thanh Miếu (Phú Thọ)","Hình lông chim, hội tụ ở Thanh Miếu (Phú Thọ)"],a:2,v:"hong",e:"Mạng lưới sông Hồng có dạng hình nan quạt, các sông hội tụ tại Thanh Miếu (Phú Thọ) nên lũ tập trung nhanh."},
+{g:4,q:"Chế độ nước của hệ thống sông Hồng là:",o:["Lũ tháng 9–12 chiếm khoảng 65% lượng nước năm","Lũ tháng 7–11 chiếm khoảng 80% lượng nước năm","Lũ tháng 5–9 chiếm khoảng 60% lượng nước năm","Lũ tháng 6–10 chiếm khoảng 75% lượng nước năm"],a:3,e:"Sông Hồng lũ từ tháng 6–10 chiếm khoảng 75% lượng nước năm, mùa cạn tháng 11–5 chiếm khoảng 25%; lũ lên nhanh, dễ gây ngập lụt."},
+{g:4,q:"Hệ thống sông Thu Bồn có dòng chính dài bao nhiêu, bao nhiêu phụ lưu dài trên 10 km?",o:["205 km, 58 phụ lưu","205 km, 78 phụ lưu","305 km, 78 phụ lưu","205 km, 98 phụ lưu"],a:1,e:"Dòng chính sông Thu Bồn dài 205 km, có 78 phụ lưu dài trên 10 km."},
+{g:4,q:"Đặc điểm nổi bật của sông Thu Bồn và chế độ lũ của nó là:",o:["Sông ngắn, dốc; lũ lên nhanh và đột ngột, thường do bão","Sông dài, thoai thoải; lũ lên chậm, kéo dài nhiều tháng","Sông ngắn, dốc; lũ lên chậm nhờ hồ điều tiết ở thượng nguồn","Sông dài, nhiều chi lưu; lũ hiền hoà, ít gây ngập"],a:0,v:"thubon",e:"Sông Thu Bồn ngắn và dốc nên lũ lên nhanh, đột ngột, nhất là khi có bão."},
+{g:4,q:"Chế độ nước của hệ thống sông Thu Bồn là:",o:["Lũ tháng 6–10 chiếm khoảng 75% lượng nước năm","Lũ tháng 7–11 chiếm khoảng 80% lượng nước năm","Lũ tháng 9–12 chiếm khoảng 65% lượng nước năm","Lũ tháng 9–12 chiếm khoảng 85% lượng nước năm"],a:2,e:"Sông Thu Bồn lũ tháng 9–12 chiếm khoảng 65% lượng nước năm, mùa cạn tháng 1–8 chiếm khoảng 35%."},
+{g:4,q:"Sông Mê Công chảy qua bao nhiêu quốc gia, đoạn qua Việt Nam dài khoảng bao nhiêu?",o:["Qua 5 nước, đoạn ở Việt Nam hơn 230 km","Qua 6 nước, đoạn ở Việt Nam hơn 230 km","Qua 6 nước, đoạn ở Việt Nam hơn 330 km","Qua 7 nước, đoạn ở Việt Nam hơn 230 km"],a:1,e:"Sông Mê Công chảy qua 6 nước, đoạn trên lãnh thổ Việt Nam dài hơn 230 km, có 286 phụ lưu."},
+{g:4,q:"Mạng lưới sông Mê Công ở Việt Nam có dạng hình gì, gồm hai chi lưu lớn nào?",o:["Hình nan quạt; sông Tiền và sông Hậu","Hình lông chim; sông Đà và sông Lô","Hình nan quạt; sông Tiền và sông Hậu","Hình lông chim; sông Tiền và sông Hậu"],a:3,v:"mekong",e:"Mạng lưới sông Mê Công có dạng hình lông chim, đổ ra biển qua hai chi lưu lớn là sông Tiền và sông Hậu với hệ thống kênh rạch chằng chịt."},
+{g:4,q:"Chế độ nước của hệ thống sông Mê Công ở Việt Nam là:",o:["Lũ tháng 7–11 chiếm khoảng 80%, nước lên xuống chậm nhờ hồ Tôn-lê Sáp điều tiết","Lũ tháng 6–10 chiếm khoảng 75%, lũ lên nhanh gây ngập đột ngột","Lũ tháng 9–12 chiếm khoảng 65%, lũ lên nhanh do bão","Lũ tháng 7–11 chiếm khoảng 60%, nước lên xuống rất nhanh"],a:0,e:"Mùa lũ tháng 7–11 chiếm khoảng 80% lượng nước năm, mùa cạn tháng 12–6 chiếm 20%; hồ Tôn-lê Sáp điều tiết nên nước lên xuống chậm, lũ hiền hoà."},
+{g:4,q:"Phụ lưu lớn nhất của sông Mê Công trên lãnh thổ Việt Nam và cửa sông đã mất là:",o:["Sông Vàm Cỏ; cửa Ba Lai","Sông Đồng Nai; cửa Bát Xắc","Sông Srê Pôk; cửa Bát Xắc (một trong chín cửa)","Sông Srê Pôk; cửa Định An"],a:2,e:"Phụ lưu lớn nhất là sông Srê Pôk; sông Mê Công từng đổ ra biển bằng chín cửa, nay cửa Bát Xắc đã mất."}
+];
+var GROUPS=[
+ {g:0,name:"Tất cả",desc:"50 câu"},
+ {g:1,name:"Câu 1 đề cương",desc:"vị trí địa lí · 12 câu"},
+ {g:2,name:"Câu 2 đề cương",desc:"biểu đồ Hà Nội · 10 câu"},
+ {g:3,name:"Câu 3 đề cương",desc:"khí hậu · 14 câu"},
+ {g:4,name:"Câu 4 đề cương",desc:"ba hệ thống sông · 14 câu"}
+];
+var LETTERS=["A","B","C","D"];
+
+/* ---------- Hình minh hoạ (SVG vẽ trong trang) ---------- */
+function chartSVG(){
+  var W=560,H=350,L=46,R=50,T=36,B=44,pw=W-L-R,ph=H-T-B,step=pw/12,bw=step*0.54;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Biểu đồ nhiệt độ và lượng mưa Hà Nội 12 tháng">';
+  s+='<text x="'+L+'" y="18" font-size="14" font-weight="700" fill="#c96a12">Nhiệt độ (°C) — cột</text>';
+  s+='<text x="'+(W-R)+'" y="18" font-size="14" font-weight="700" fill="#1d6fb8" text-anchor="end">Lượng mưa (mm) — đường</text>';
+  var i,y;
+  for(i=0;i<=7;i++){y=T+ph-(i*5/35)*ph;
+    s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="currentColor" opacity="0.14"/>';
+    s+='<text x="'+(L-6)+'" y="'+(y+4)+'" font-size="12" text-anchor="end" fill="currentColor" opacity="0.75">'+(i*5)+'</text>';
+    s+='<text x="'+(W-R+6)+'" y="'+(y+4)+'" font-size="12" fill="currentColor" opacity="0.75">'+(i*50)+'</text>';}
+  var pts=[];
+  for(i=0;i<12;i++){
+    var cx=L+step*i+step/2, bh=TEMP[i]/35*ph, by=T+ph-bh;
+    s+='<rect x="'+(cx-bw/2)+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="3" fill="#e8912d" opacity="0.88"/>';
+    s+='<text x="'+cx+'" y="'+(by-5)+'" font-size="13.5" font-weight="700" text-anchor="middle" fill="#c96a12">'+fmt(TEMP[i])+'</text>';
+    var ry=T+ph-(RAIN[i]/350)*ph; pts.push(cx+","+ry);
+    s+='<text x="'+cx+'" y="'+(H-B+20)+'" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">'+(i+1)+'</text>';
+  }
+  s+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="#1d6fb8" stroke-width="3" stroke-linejoin="round"/>';
+  for(i=0;i<12;i++){
+    var cx2=L+step*i+step/2, ry2=T+ph-(RAIN[i]/350)*ph;
+    s+='<circle cx="'+cx2+'" cy="'+ry2+'" r="4" fill="#1d6fb8"/>';
+    var dy=(i>=4&&i<=8)?20:-10;
+    s+='<text x="'+cx2+'" y="'+(ry2+dy)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#1d6fb8">'+fmt(RAIN[i])+'</text>';
+  }
+  s+='<text x="'+(L+pw/2)+'" y="'+(H-4)+'" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.8">Tháng</text></svg>';
+  var cells="";
+  for(i=0;i<12;i++)cells+='<div><b>Tháng '+(i+1)+'</b><span class="t">'+fmt(TEMP[i])+' °C</span><br><span class="r">'+fmt(RAIN[i])+' mm</span></div>';
+  return '<figure class="visual">'+s+'<div class="datagrid">'+cells+'</div>'+
+    '<figcaption>Biểu đồ nhiệt độ (cột, °C) và lượng mưa (đường, mm) ở Hà Nội theo tháng. Số liệu từng tháng ghi rõ trên biểu đồ và bảng dưới.</figcaption></figure>';
+}
+function mapSVG(){
+  return '<figure class="visual"><svg viewBox="0 0 640 400" role="img" aria-label="Sơ đồ vị trí địa lí Việt Nam">'+
+  '<rect x="330" y="20" width="290" height="360" rx="16" fill="#bfe0f2" opacity="0.55"/>'+
+  '<text x="505" y="70" font-size="21" font-weight="800" fill="#1d6fb8" text-anchor="middle">BIỂN ĐÔNG</text>'+
+  '<text x="505" y="345" font-size="15" fill="#1d6fb8" text-anchor="middle">(phía đông và phía nam)</text>'+
+  '<path d="M210 55 L300 40 L345 95 L315 140 L345 185 L320 240 L350 300 L300 355 L255 330 L275 265 L240 210 L265 150 L225 105 Z" fill="#f6c453" stroke="#c98a12" stroke-width="2.5"/>'+
+  '<text x="292" y="205" font-size="19" font-weight="800" fill="#7a4d05" text-anchor="middle" transform="rotate(72 292 205)">VIỆT NAM</text>'+
+  '<text x="215" y="30" font-size="19" font-weight="800" fill="currentColor" text-anchor="middle">TRUNG QUỐC (phía bắc)</text>'+
+  '<text x="105" y="150" font-size="18" font-weight="800" fill="currentColor" text-anchor="middle">LÀO</text>'+
+  '<text x="105" y="285" font-size="18" font-weight="800" fill="currentColor" text-anchor="middle">CAM-PU-CHIA</text>'+
+  '<text x="105" y="218" font-size="14" fill="currentColor" opacity="0.75" text-anchor="middle">(phía tây)</text>'+
+  '<circle cx="452" cy="150" r="7" fill="#0e7c66"/><text x="452" y="132" font-size="15" font-weight="700" fill="#0a5c4c" text-anchor="middle">Hoàng Sa</text>'+
+  '<circle cx="470" cy="262" r="7" fill="#0e7c66"/><text x="470" y="288" font-size="15" font-weight="700" fill="#0a5c4c" text-anchor="middle">Trường Sa</text>'+
+  '<g font-size="15" font-weight="700" fill="currentColor"><text x="600" y="42">B ↑</text></g>'+
+  '</svg><figcaption>Sơ đồ vị trí địa lí Việt Nam và các nước, vùng biển xung quanh.</figcaption></figure>';
+}
+function riverSVG(kind){
+  var inner="",cap="";
+  if(kind==="hong"){
+    inner='<path d="M90 40 C170 110 250 160 320 205" stroke="#1d6fb8" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+    '<path d="M320 30 C320 100 320 150 320 205" stroke="#1d6fb8" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+    '<path d="M550 40 C470 110 390 160 320 205" stroke="#1d6fb8" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+    '<path d="M320 205 C360 250 430 280 540 300" stroke="#1d6fb8" stroke-width="9" fill="none" stroke-linecap="round"/>'+
+    '<circle cx="320" cy="205" r="9" fill="#c0392b"/>'+
+    '<text x="95" y="30" font-size="17" font-weight="800" fill="#1d6fb8">Sông Đà</text>'+
+    '<text x="330" y="28" font-size="17" font-weight="800" fill="#1d6fb8">Sông Hồng</text>'+
+    '<text x="505" y="30" font-size="17" font-weight="800" fill="#1d6fb8">Sông Lô</text>'+
+    '<text x="320" y="240" font-size="16" font-weight="700" fill="#c0392b" text-anchor="middle">Thanh Miếu (Phú Thọ)</text>'+
+    '<text x="470" y="335" font-size="16" fill="currentColor">→ ra Biển Đông</text>';
+    cap="Sơ đồ mạng lưới hệ thống sông Hồng.";
+  }else if(kind==="thubon"){
+    inner='<path d="M80 60 L200 110 L150 160 L290 205 L250 255 L420 300" stroke="#1d6fb8" stroke-width="8" fill="none" stroke-linecap="round"/>'+
+    '<path d="M150 60 L200 110 M300 90 L290 205 M120 230 L250 255 M360 180 L420 300" stroke="#1d6fb8" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<path d="M40 300 L120 200 L60 110 L150 30" stroke="#8a9a94" stroke-width="5" fill="none" stroke-dasharray="10 7"/>'+
+    '<text x="60" y="40" font-size="17" font-weight="800" fill="currentColor">Vùng núi (dốc)</text>'+
+    '<text x="300" y="165" font-size="18" font-weight="800" fill="#1d6fb8">Sông Thu Bồn</text>'+
+    '<text x="440" y="305" font-size="16" fill="currentColor">→ ra Biển Đông</text>'+
+    '<text x="320" y="60" font-size="15" fill="currentColor" opacity="0.8">sông ngắn, nhiều phụ lưu</text>';
+    cap="Sơ đồ mạng lưới hệ thống sông Thu Bồn.";
+  }else{
+    inner='<path d="M60 90 C200 90 300 130 380 180" stroke="#1d6fb8" stroke-width="9" fill="none" stroke-linecap="round"/>'+
+    '<path d="M380 180 C460 150 540 140 600 145" stroke="#1d6fb8" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+    '<path d="M380 180 C460 215 540 235 600 240" stroke="#1d6fb8" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+    '<path d="M140 40 L190 92 M240 45 L275 108 M120 160 L215 108 M250 190 L330 150" stroke="#1d6fb8" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<path d="M450 180 L470 158 M450 205 L475 228 M520 165 L535 150" stroke="#1d6fb8" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+
+    '<text x="60" y="70" font-size="18" font-weight="800" fill="#1d6fb8">Sông Mê Công</text>'+
+    '<text x="480" y="128" font-size="17" font-weight="800" fill="#1d6fb8">Sông Tiền</text>'+
+    '<text x="480" y="272" font-size="17" font-weight="800" fill="#1d6fb8">Sông Hậu</text>'+
+    '<text x="120" y="235" font-size="15" fill="currentColor" opacity="0.8">phụ lưu hai bên như lông chim</text>';
+    cap="Sơ đồ mạng lưới hệ thống sông Mê Công ở Việt Nam.";
+  }
+  return '<figure class="visual"><svg viewBox="0 0 640 360" role="img" aria-label="Sơ đồ mạng lưới sông">'+inner+
+  '</svg><figcaption>'+cap+'</figcaption></figure>';
+}
+function visualHTML(v){
+  if(v==="chart")return chartSVG();
+  if(v==="map")return mapSVG();
+  if(v==="hong"||v==="thubon"||v==="mekong")return riverSVG(v);
+  return "";
+}
+
+/* ---------- Trạng thái & giao diện ---------- */
+var answers={};            /* chỉ số câu -> phương án đã chọn */
+var mode=0;                /* 0 = tất cả, 1..4 = câu đề cương, 9 = câu sai */
+var list=Q.map(function(_,i){return i;});
+var pos=0;
+var filtersEl=document.getElementById("filters"),cardEl=document.getElementById("card"),
+    statsEl=document.getElementById("stats"),barEl=document.getElementById("barfill"),
+    doneEl=document.getElementById("done"),wrongPanel=document.getElementById("wrongPanel"),
+    gridPanel=document.getElementById("gridPanel"),gridEl=document.getElementById("gridnums");
+
+GROUPS.forEach(function(gr){
+  var b=document.createElement("button");
+  b.type="button";b.className="chip";b.dataset.g=gr.g;
+  b.innerHTML=gr.name+" <small>"+gr.desc+"</small>";
+  b.addEventListener("click",function(){setMode(gr.g);});
+  filtersEl.appendChild(b);
+});
+function setMode(g){
+  mode=g;
+  list=Q.map(function(q,i){return i;}).filter(function(i){return g===0||Q[i].g===g;});
+  pos=0;
+  for(var k=0;k<list.length;k++){if(!(list[k] in answers)){pos=k;break;}}
+  render();
+}
+function wrongIds(){
+  return Object.keys(answers).map(Number).filter(function(i){return answers[i]!==Q[i].a;}).sort(function(a,b){return a-b;});
+}
+function render(){
+  Array.prototype.forEach.call(filtersEl.children,function(b){
+    b.classList.toggle("on",Number(b.dataset.g)===mode);
+  });
+  var doneCount=list.filter(function(i){return i in answers;}).length;
+  var right=list.filter(function(i){return answers[i]===Q[i].a;}).length;
+  var pct=list.length?Math.round(right/list.length*100):0;
+  var label=mode===9?"Ôn lại câu sai":GROUPS[mode].name;
+  statsEl.innerHTML="<span>Phạm vi: <b>"+label+"</b></span><span>Đã làm <b>"+doneCount+"/"+list.length+"</b></span>"+
+    "<span>Đúng <b>"+right+"</b></span><span>Điểm <b>"+pct+"%</b></span>";
+  barEl.style.width=(list.length?doneCount/list.length*100:0)+"%";
+
+  if(!list.length){
+    cardEl.innerHTML='<p class="qtext">Không còn câu sai nào. Làm tốt lắm!</p>';
+    doneEl.className="done";renderGrid();return;
+  }
+  var idx=list[pos],q=Q[idx],picked=answers[idx],answered=idx in answers;
+  var html='<div class="meta"><span class="badge">Câu '+q.g+' đề cương</span>'+
+    '<span class="qnum">Câu '+(idx+1)+'/50 · vị trí '+(pos+1)+'/'+list.length+' trong phạm vi ôn</span></div>'+
+    '<p class="qtext">'+q.q+'</p>'+visualHTML(q.v)+'<div class="opts">';
+  q.o.forEach(function(opt,i){
+    var cls="opt";
+    if(answered){
+      if(i===q.a)cls+=" correct";
+      else if(i===picked)cls+=" wrong";
+      else cls+=" dim";
+    }
+    html+='<button type="button" class="'+cls+'" data-i="'+i+'"'+(answered?" disabled":"")+'>'+
+      '<span class="letter">'+LETTERS[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div>';
+  if(answered){
+    var ok=picked===q.a;
+    html+='<div class="feedback show '+(ok?"ok":"no")+'"><b class="ttl">'+
+      (ok?"Đúng rồi!":"Chưa đúng — đáp án đúng là "+LETTERS[q.a]+".")+'</b>'+q.e+'</div>';
+  }
+  html+='<div class="nav"><button type="button" class="btn" id="prev"'+(pos===0?" disabled":"")+'>← Câu trước</button>'+
+    '<button type="button" class="btn primary" id="next">'+(pos===list.length-1?"Câu cuối":"Câu tiếp theo →")+'</button></div>';
+  cardEl.innerHTML=html;
+
+  Array.prototype.forEach.call(cardEl.querySelectorAll(".opt"),function(btn){
+    btn.addEventListener("click",function(){
+      answers[idx]=Number(btn.dataset.i);render();
+    });
+  });
+  var prev=document.getElementById("prev"),next=document.getElementById("next");
+  prev.addEventListener("click",function(){if(pos>0){pos--;render();}});
+  next.addEventListener("click",function(){
+    if(pos<list.length-1){pos++;render();}
+    else{doneEl.scrollIntoView({behavior:"smooth",block:"center"});}
+  });
+
+  if(doneCount===list.length){
+    var w=wrongIds().length;
+    doneEl.className="done show";
+    doneEl.innerHTML="<b>Hoàn thành phạm vi ôn này:</b> đúng "+right+"/"+list.length+" câu ("+pct+"%)."+
+      (w?" Còn <b>"+w+" câu sai</b> trong toàn bộ bài — bấm “Danh sách câu sai” để xem và làm lại.":" Không có câu sai nào trong toàn bộ bài.");
+  }else doneEl.className="done";
+  renderGrid();
+  if(wrongPanel.classList.contains("show"))renderWrong();
+}
+function renderGrid(){
+  gridEl.innerHTML="";
+  list.forEach(function(idx,k){
+    var b=document.createElement("button");b.type="button";b.textContent=idx+1;
+    if(k===pos)b.className="cur";
+    if(idx in answers)b.classList.add(answers[idx]===Q[idx].a?"ok":"no");
+    b.addEventListener("click",function(){pos=k;render();
+      cardEl.scrollIntoView({behavior:"smooth",block:"start"});});
+    gridEl.appendChild(b);
+  });
+}
+function renderWrong(){
+  var w=wrongIds();
+  if(!w.length){
+    wrongPanel.innerHTML="<h2>Danh sách câu sai</h2><p>Chưa có câu sai nào. Hãy làm bài, câu nào sai sẽ hiện ở đây kèm đáp án đúng.</p>";
+    return;
+  }
+  var html="<h2>Danh sách câu sai ("+w.length+" câu)</h2>";
+  w.forEach(function(i){
+    var q=Q[i];
+    html+='<div class="wrongitem"><span class="badge">Câu '+q.g+' đề cương</span> '+
+      '<span class="wq">Câu '+(i+1)+'. '+q.q+'</span><br>'+
+      '<span class="wy">Em chọn: '+LETTERS[answers[i]]+'. '+q.o[answers[i]]+'</span><br>'+
+      '<span class="wa">Đáp án đúng: '+LETTERS[q.a]+'. '+q.o[q.a]+'</span><br>'+q.e+'</div>';
+  });
+  html+='<div class="tools"><button type="button" class="btn primary" id="redoWrong">Làm lại '+w.length+' câu sai</button></div>';
+  wrongPanel.innerHTML=html;
+  document.getElementById("redoWrong").addEventListener("click",function(){
+    w.forEach(function(i){delete answers[i];});
+    mode=9;list=w.slice();pos=0;
+    wrongPanel.classList.remove("show");
+    render();cardEl.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+document.getElementById("btnWrong").addEventListener("click",function(){
+  var show=!wrongPanel.classList.contains("show");
+  wrongPanel.classList.toggle("show",show);
+  if(show){renderWrong();wrongPanel.scrollIntoView({behavior:"smooth",block:"start"});}
+});
+document.getElementById("btnGrid").addEventListener("click",function(){
+  gridPanel.classList.toggle("show");
+  if(gridPanel.classList.contains("show"))gridPanel.scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("btnReset").addEventListener("click",function(){
+  answers={};setMode(mode===9?0:mode);
+});
+render();
+</script>
+</body>
+</html>
