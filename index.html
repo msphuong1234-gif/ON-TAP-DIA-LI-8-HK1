@@ -113,7 +113,7 @@ footer{color:var(--muted);font-size:13px;line-height:1.6;margin:22px 4px 0}
 <div class="wrap">
   <header>
     <h1>Địa lí 8 — <span class="hl">50 câu trắc nghiệm</span> ôn cuối học kì 1</h1>
-    <p class="sub">Bám 4 câu đề cương, nội dung SGK Lịch sử và Địa lí 8 (Kết nối tri thức) phần Địa lí. Bấm vào phương án để xem đúng/sai và giải thích ngay.</p>
+    <p class="sub">Bám 4 câu đề cương, nội dung SGK Lịch sử và Địa lí 8 (Kết nối tri thức) phần Địa lí; Câu 2 gồm biểu đồ Hà Nội và Mỹ Tho. Bấm vào phương án để xem đúng/sai và giải thích ngay.</p>
   </header>
 
   <div class="filters" id="filters" role="tablist" aria-label="Chọn phạm vi ôn"></div>
@@ -138,14 +138,16 @@ footer{color:var(--muted);font-size:13px;line-height:1.6;margin:22px 4px 0}
     <div class="gridnums" id="gridnums"></div>
   </section>
 
-  <footer>Phân bổ: Câu 1 đề cương (vị trí địa lí) 12 câu · Câu 2 (biểu đồ Hà Nội) 10 câu · Câu 3 (khí hậu) 14 câu · Câu 4 (ba hệ thống sông) 14 câu.</footer>
+  <footer>Phân bổ: Câu 1 đề cương (vị trí địa lí) 12 câu · Câu 2 (biểu đồ Hà Nội và Mỹ Tho) 10 câu · Câu 3 (khí hậu) 14 câu · Câu 4 (ba hệ thống sông) 14 câu.</footer>
 </div>
 
 <script>
 "use strict";
-/* ---------- Dữ liệu biểu đồ Hà Nội (đề cương Câu 2) ---------- */
+/* ---------- Dữ liệu biểu đồ Hà Nội & Mỹ Tho (đề cương Câu 2) ---------- */
 var TEMP=[16.6,17.7,20.3,24.2,27.6,29.3,29.4,28.7,27.7,25.3,21.9,18.3];
 var RAIN=[22.5,24.6,47.0,91.8,185.4,253.3,280.1,309.4,228.3,140.7,66.7,20.2];
+var MT_TEMP=[25.5,26.1,27.3,28.6,28.4,27.7,27.3,27.1,27.0,26.8,26.7,25.8];
+var MT_RAIN=[8.1,1.8,6.6,41.3,149.7,203.2,189.2,192.6,231.3,263.7,95.4,35.6];
 function fmt(n){return n.toFixed(1).replace(".",",");}
 
 /* ---------- 50 câu hỏi: g = câu đề cương, a = chỉ số đáp án đúng (0=A) ---------- */
@@ -163,17 +165,17 @@ var Q=[
 {g:1,q:"Đường bờ biển Việt Nam dài bao nhiêu, kéo dài từ đâu đến đâu?",o:["3 260 km, từ Quảng Ninh đến An Giang","2 260 km, từ Quảng Ninh đến Cà Mau","3 260 km, từ Hải Phòng đến Kiên Giang","3 620 km, từ Quảng Ninh đến An Giang"],a:0,v:"map",e:"Bờ biển dài 3 260 km, từ Quảng Ninh đến An Giang."},
 {g:1,q:"Hai quần đảo Hoàng Sa và Trường Sa lần lượt thuộc tỉnh/thành phố nào?",o:["Hoàng Sa thuộc Khánh Hoà, Trường Sa thuộc Đà Nẵng","Hoàng Sa thuộc Quảng Ngãi, Trường Sa thuộc Bình Thuận","Hoàng Sa thuộc Đà Nẵng, Trường Sa thuộc Khánh Hoà","Hoàng Sa thuộc Đà Nẵng, Trường Sa thuộc Ninh Thuận"],a:2,v:"map",e:"Quần đảo Hoàng Sa thuộc thành phố Đà Nẵng, quần đảo Trường Sa thuộc tỉnh Khánh Hoà."},
 {g:1,q:"Ý nghĩa nổi bật của vị trí địa lí Việt Nam đối với tự nhiên và giao lưu là:",o:["Thiên nhiên ôn đới khô, ít chịu ảnh hưởng của biển, giao lưu chủ yếu bằng đường bộ","Thiên nhiên nhiệt đới ẩm gió mùa, chịu ảnh hưởng sâu sắc của biển; thuận lợi giao lưu quốc tế","Thiên nhiên cận nhiệt khô, phân hoá đơn giản; khó giao lưu với các nước trong khu vực","Thiên nhiên nhiệt đới khô, chịu ảnh hưởng của lục địa; giao lưu chủ yếu với Đông Á"],a:1,e:"Vị trí làm thiên nhiên mang tính nhiệt đới ẩm gió mùa, chịu ảnh hưởng sâu sắc của biển, phân hoá đa dạng; nước ta nằm trên ngã tư đường hàng hải, hàng không quốc tế, là cầu nối Đông Nam Á lục địa với hải đảo."},
-/* Câu 2 đề cương — biểu đồ Hà Nội (10 câu) */
+/* Câu 2 đề cương — biểu đồ Hà Nội (6 câu) và Mỹ Tho (4 câu) */
 {g:2,q:"Dựa vào biểu đồ, nhiệt độ trung bình năm của Hà Nội được tính và có kết quả là:",o:["Cộng nhiệt độ 12 tháng rồi chia cho 10, được khoảng 28,7 °C","Lấy nhiệt độ tháng nóng nhất trừ tháng lạnh nhất, được 12,8 °C","Cộng nhiệt độ 12 tháng rồi chia cho 12, được khoảng 23,9 °C","Cộng nhiệt độ 12 tháng rồi chia cho 12, được khoảng 25,9 °C"],a:2,v:"chart",e:"Tổng nhiệt độ 12 tháng = 287,0 °C; 287,0 : 12 ≈ 23,9 °C."},
 {g:2,q:"Dựa vào biểu đồ, tổng lượng mưa trong năm của Hà Nội là:",o:["1 670,0 mm","1 570,0 mm","1 760,0 mm","1 670,0 cm"],a:0,v:"chart",e:"Cộng lượng mưa 12 tháng: 22,5 + 24,6 + 47,0 + 91,8 + 185,4 + 253,3 + 280,1 + 309,4 + 228,3 + 140,7 + 66,7 + 20,2 = 1 670,0 mm."},
 {g:2,q:"Theo biểu đồ, tháng nóng nhất ở Hà Nội là tháng nào, nhiệt độ bao nhiêu?",o:["Tháng 6, nhiệt độ 29,3 °C","Tháng 8, nhiệt độ 28,7 °C","Tháng 5, nhiệt độ 27,6 °C","Tháng 7, nhiệt độ 29,4 °C"],a:3,v:"chart",e:"Cột nhiệt độ cao nhất là tháng 7 với 29,4 °C (tháng 6 là 29,3 °C)."},
 {g:2,q:"Theo biểu đồ, tháng lạnh nhất ở Hà Nội là tháng nào, nhiệt độ bao nhiêu?",o:["Tháng 12, nhiệt độ 18,3 °C","Tháng 1, nhiệt độ 16,6 °C","Tháng 2, nhiệt độ 17,7 °C","Tháng 11, nhiệt độ 21,9 °C"],a:1,v:"chart",e:"Cột nhiệt độ thấp nhất là tháng 1 với 16,6 °C."},
 {g:2,q:"Theo biểu đồ, tháng mưa nhiều nhất ở Hà Nội là tháng nào, lượng mưa bao nhiêu?",o:["Tháng 8, lượng mưa 309,4 mm","Tháng 7, lượng mưa 280,1 mm","Tháng 6, lượng mưa 253,3 mm","Tháng 9, lượng mưa 228,3 mm"],a:0,v:"chart",e:"Điểm cao nhất của đường lượng mưa là tháng 8 với 309,4 mm."},
 {g:2,q:"Theo biểu đồ, tháng mưa ít nhất ở Hà Nội là tháng nào, lượng mưa bao nhiêu?",o:["Tháng 1, lượng mưa 22,5 mm","Tháng 2, lượng mưa 24,6 mm","Tháng 12, lượng mưa 20,2 mm","Tháng 11, lượng mưa 66,7 mm"],a:2,v:"chart",e:"Điểm thấp nhất của đường lượng mưa là tháng 12 với 20,2 mm."},
-{g:2,q:"Biên độ nhiệt năm của Hà Nội (chênh lệch tháng nóng nhất và tháng lạnh nhất) là:",o:["10,8 °C","12,8 °C","13,8 °C","12,2 °C"],a:1,v:"chart",e:"29,4 °C (tháng 7) − 16,6 °C (tháng 1) = 12,8 °C."},
-{g:2,q:"Từ biểu đồ, mưa ở Hà Nội tập trung chủ yếu vào khoảng thời gian nào?",o:["Tháng 11 đến tháng 4 năm sau","Tháng 1 đến tháng 6","Tháng 9 đến tháng 2 năm sau","Tháng 5 đến tháng 10"],a:3,v:"chart",e:"Từ tháng 5 đến tháng 10 lượng mưa đều cao (140,7–309,4 mm/tháng); các tháng còn lại mưa ít — đó là mùa mưa trùng mùa gió mùa hạ."},
-{g:2,q:"Từ biểu đồ, thời gian mưa ít (mùa khô tương đối) ở Hà Nội là:",o:["Tháng 5 đến tháng 10","Tháng 6 đến tháng 9","Tháng 11 đến tháng 4 năm sau","Tháng 3 đến tháng 8"],a:2,v:"chart",e:"Từ tháng 11 đến tháng 4 lượng mưa thấp (20,2–91,8 mm/tháng), trùng mùa gió mùa đông."},
-{g:2,q:"Nhận xét nào đúng về biểu đồ nhiệt độ và lượng mưa của Hà Nội?",o:["Tháng nóng nhất là tháng 7, tháng mưa nhiều nhất là tháng 8","Tháng nóng nhất là tháng 8, tháng mưa nhiều nhất là tháng 7","Nhiệt độ và lượng mưa đều cao nhất vào tháng 6","Mưa nhiều nhất vào mùa đông, ít nhất vào mùa hạ"],a:0,v:"chart",e:"Nhiệt độ cao nhất tháng 7 (29,4 °C), lượng mưa cao nhất tháng 8 (309,4 mm); mưa tập trung mùa hạ."},
+{g:2,q:"Dựa vào biểu đồ Mỹ Tho, nhiệt độ trung bình năm được tính và có kết quả là:",o:["Cộng nhiệt độ 12 tháng rồi chia cho 10, được khoảng 32,4 °C","Cộng nhiệt độ 12 tháng rồi chia cho 12, được khoảng 27,0 °C","Cộng nhiệt độ 12 tháng rồi chia cho 12, được khoảng 25,5 °C","Lấy nhiệt độ tháng nóng nhất trừ tháng lạnh nhất, được 3,1 °C"],a:1,v:"chartMT",e:"Tổng nhiệt độ 12 tháng ở Mỹ Tho = 324,3 °C; 324,3 : 12 ≈ 27,0 °C."},
+{g:2,q:"Dựa vào biểu đồ Mỹ Tho, tổng lượng mưa trong năm là:",o:["1 318,5 mm","1 518,5 mm","1 418,5 cm","1 418,5 mm"],a:3,v:"chartMT",e:"Cộng lượng mưa 12 tháng: 8,1 + 1,8 + 6,6 + 41,3 + 149,7 + 203,2 + 189,2 + 192,6 + 231,3 + 263,7 + 95,4 + 35,6 = 1 418,5 mm."},
+{g:2,q:"Theo biểu đồ Mỹ Tho, tháng mưa nhiều nhất và tháng mưa ít nhất là:",o:["Mưa nhiều nhất tháng IX (231,3 mm), mưa ít nhất tháng I (8,1 mm)","Mưa nhiều nhất tháng VI (203,2 mm), mưa ít nhất tháng III (6,6 mm)","Mưa nhiều nhất tháng X (263,7 mm), mưa ít nhất tháng II (1,8 mm)","Mưa nhiều nhất tháng X (263,7 mm), mưa ít nhất tháng XII (35,6 mm)"],a:2,v:"chartMT",e:"Cột lượng mưa cao nhất là tháng X với 263,7 mm; cột thấp nhất là tháng II với 1,8 mm."},
+{g:2,q:"Nhận xét nào đúng về nhiệt độ và lượng mưa ở Mỹ Tho theo biểu đồ?",o:["Biên độ nhiệt năm nhỏ (3,1 °C); mưa tập trung tháng V–X, tháng XI–IV mưa ít","Biên độ nhiệt năm lớn (12,8 °C); mưa tập trung tháng XI–IV, tháng V–X mưa ít","Biên độ nhiệt năm nhỏ (3,1 °C); mưa đều quanh năm, không có mùa khô rõ rệt","Biên độ nhiệt năm là 2,8 °C; mưa tập trung tháng V–X, tháng XI–IV mưa ít"],a:0,v:"chartMT",e:"Tháng nóng nhất là tháng IV (28,6 °C), tháng lạnh nhất là tháng I (25,5 °C) nên biên độ nhiệt năm = 28,6 − 25,5 = 3,1 °C. Lượng mưa cao từ tháng V đến tháng X và thấp từ tháng XI đến tháng IV."},
 /* Câu 3 đề cương — khí hậu (14 câu) */
 {g:3,q:"Tính chất chung của khí hậu Việt Nam là:",o:["Ôn đới gió mùa, khô và lạnh quanh năm","Nhiệt đới gió mùa ẩm","Cận nhiệt đới khô, mưa ít quanh năm","Nhiệt đới khô, gió mùa yếu"],a:1,e:"Khí hậu Việt Nam mang tính chất nhiệt đới gió mùa ẩm, phân hoá đa dạng (SGK Bài 4)."},
 {g:3,q:"Tính chất nhiệt đới của khí hậu nước ta thể hiện trước hết ở đặc điểm nào?",o:["Nằm ngoài chí tuyến, bức xạ mặt trời nhỏ","Chỉ một lần mặt trời lên thiên đỉnh trong năm","Nhiệt độ trung bình năm dưới 20 °C ở đồng bằng","Nằm trong vùng nội chí tuyến, bức xạ lớn, hai lần mặt trời lên thiên đỉnh"],a:3,e:"Việt Nam nằm trong vùng nội chí tuyến, nhận lượng bức xạ mặt trời lớn, có hai lần mặt trời lên thiên đỉnh trong năm."},
@@ -208,43 +210,72 @@ var Q=[
 var GROUPS=[
  {g:0,name:"Tất cả",desc:"50 câu"},
  {g:1,name:"Câu 1 đề cương",desc:"vị trí địa lí · 12 câu"},
- {g:2,name:"Câu 2 đề cương",desc:"biểu đồ Hà Nội · 10 câu"},
+ {g:2,name:"Câu 2 đề cương",desc:"biểu đồ Hà Nội & Mỹ Tho · 10 câu"},
  {g:3,name:"Câu 3 đề cương",desc:"khí hậu · 14 câu"},
  {g:4,name:"Câu 4 đề cương",desc:"ba hệ thống sông · 14 câu"}
 ];
 var LETTERS=["A","B","C","D"];
 
 /* ---------- Hình minh hoạ (SVG vẽ trong trang) ---------- */
-function chartSVG(){
+function chartSVG(kind){
+  var mt=(kind==="mt");
+  var temp=mt?MT_TEMP:TEMP, rain=mt?MT_RAIN:RAIN;
+  var roman=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
   var W=560,H=350,L=46,R=50,T=36,B=44,pw=W-L-R,ph=H-T-B,step=pw/12,bw=step*0.54;
-  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Biểu đồ nhiệt độ và lượng mưa Hà Nội 12 tháng">';
-  s+='<text x="'+L+'" y="18" font-size="14" font-weight="700" fill="#c96a12">Nhiệt độ (°C) — cột</text>';
-  s+='<text x="'+(W-R)+'" y="18" font-size="14" font-weight="700" fill="#1d6fb8" text-anchor="end">Lượng mưa (mm) — đường</text>';
+  /* Hà Nội: cột = nhiệt độ (trái 0–35 °C), đường = mưa (phải 0–350 mm).
+     Mỹ Tho (đúng biểu đồ đề cương): cột = mưa (trái 0–300 mm), đường = nhiệt độ (phải 20–30 °C). */
+  var barMax=mt?300:35, lineMin=mt?20:0, lineMax=mt?30:350;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Biểu đồ nhiệt độ và lượng mưa '+(mt?"Mỹ Tho":"Hà Nội")+' 12 tháng">';
+  if(mt){
+    s+='<text x="'+L+'" y="18" font-size="14" font-weight="700" fill="#1d6fb8">Lượng mưa (mm) — cột</text>';
+    s+='<text x="'+(W-R)+'" y="18" font-size="14" font-weight="700" fill="#c96a12" text-anchor="end">Nhiệt độ (°C) — đường</text>';
+  }else{
+    s+='<text x="'+L+'" y="18" font-size="14" font-weight="700" fill="#c96a12">Nhiệt độ (°C) — cột</text>';
+    s+='<text x="'+(W-R)+'" y="18" font-size="14" font-weight="700" fill="#1d6fb8" text-anchor="end">Lượng mưa (mm) — đường</text>';
+  }
   var i,y;
-  for(i=0;i<=7;i++){y=T+ph-(i*5/35)*ph;
+  var leftTicks=mt?[0,50,100,150,200,250,300]:[0,5,10,15,20,25,30,35];
+  var rightTicks=mt?[20,22,24,26,28,30]:[0,50,100,150,200,250,300,350];
+  leftTicks.forEach(function(v){y=T+ph-(v/barMax)*ph;
     s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="currentColor" opacity="0.14"/>';
-    s+='<text x="'+(L-6)+'" y="'+(y+4)+'" font-size="12" text-anchor="end" fill="currentColor" opacity="0.75">'+(i*5)+'</text>';
-    s+='<text x="'+(W-R+6)+'" y="'+(y+4)+'" font-size="12" fill="currentColor" opacity="0.75">'+(i*50)+'</text>';}
+    s+='<text x="'+(L-6)+'" y="'+(y+4)+'" font-size="12" text-anchor="end" fill="currentColor" opacity="0.75">'+v+'</text>';});
+  rightTicks.forEach(function(v){y=T+ph-((v-lineMin)/(lineMax-lineMin))*ph;
+    s+='<text x="'+(W-R+6)+'" y="'+(y+4)+'" font-size="12" fill="currentColor" opacity="0.75">'+v+'</text>';});
   var pts=[];
   for(i=0;i<12;i++){
-    var cx=L+step*i+step/2, bh=TEMP[i]/35*ph, by=T+ph-bh;
-    s+='<rect x="'+(cx-bw/2)+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="3" fill="#e8912d" opacity="0.88"/>';
-    s+='<text x="'+cx+'" y="'+(by-5)+'" font-size="13.5" font-weight="700" text-anchor="middle" fill="#c96a12">'+fmt(TEMP[i])+'</text>';
-    var ry=T+ph-(RAIN[i]/350)*ph; pts.push(cx+","+ry);
-    s+='<text x="'+cx+'" y="'+(H-B+20)+'" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">'+(i+1)+'</text>';
+    var cx=L+step*i+step/2;
+    var barVal=mt?rain[i]:temp[i], bh=barVal/barMax*ph, by=T+ph-bh;
+    s+='<rect x="'+(cx-bw/2)+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+(mt?"#3b7ec2":"#e8912d")+'" opacity="0.9"/>';
+    if(mt){
+      s+='<text x="'+cx+'" y="'+(by-5)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#1d6fb8" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">'+fmt(rain[i])+'</text>';
+    }else{
+      s+='<text x="'+cx+'" y="'+(by-5)+'" font-size="13.5" font-weight="700" text-anchor="middle" fill="#c96a12">'+fmt(temp[i])+'</text>';
+    }
+    var lineVal=mt?temp[i]:rain[i];
+    var ly=T+ph-((lineVal-lineMin)/(lineMax-lineMin))*ph; pts.push(cx+","+ly);
+    s+='<text x="'+cx+'" y="'+(H-B+20)+'" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">'+(mt?roman[i]:(i+1))+'</text>';
   }
-  s+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="#1d6fb8" stroke-width="3" stroke-linejoin="round"/>';
+  s+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+(mt?"#e06a12":"#1d6fb8")+'" stroke-width="3" stroke-linejoin="round"/>';
   for(i=0;i<12;i++){
-    var cx2=L+step*i+step/2, ry2=T+ph-(RAIN[i]/350)*ph;
-    s+='<circle cx="'+cx2+'" cy="'+ry2+'" r="4" fill="#1d6fb8"/>';
-    var dy=(i>=4&&i<=8)?20:-10;
-    s+='<text x="'+cx2+'" y="'+(ry2+dy)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#1d6fb8">'+fmt(RAIN[i])+'</text>';
+    var cx2=L+step*i+step/2;
+    var lv=mt?temp[i]:rain[i];
+    var ly2=T+ph-((lv-lineMin)/(lineMax-lineMin))*ph;
+    s+='<circle cx="'+cx2+'" cy="'+ly2+'" r="4" fill="'+(mt?"#e06a12":"#1d6fb8")+'"/>';
+    if(mt){
+      s+='<text x="'+cx2+'" y="'+(ly2-10)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#c2540a" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">'+fmt(temp[i])+'</text>';
+    }else{
+      var dy=(i>=4&&i<=8)?20:-10;
+      s+='<text x="'+cx2+'" y="'+(ly2+dy)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#1d6fb8">'+fmt(rain[i])+'</text>';
+    }
   }
   s+='<text x="'+(L+pw/2)+'" y="'+(H-4)+'" font-size="13" text-anchor="middle" fill="currentColor" opacity="0.8">Tháng</text></svg>';
   var cells="";
-  for(i=0;i<12;i++)cells+='<div><b>Tháng '+(i+1)+'</b><span class="t">'+fmt(TEMP[i])+' °C</span><br><span class="r">'+fmt(RAIN[i])+' mm</span></div>';
+  for(i=0;i<12;i++)cells+='<div><b>Tháng '+(mt?roman[i]:(i+1))+'</b><span class="t">'+fmt(temp[i])+' °C</span><br><span class="r">'+fmt(rain[i])+' mm</span></div>';
+  var cap=mt
+    ?"Biểu đồ nhiệt độ (đường, °C) và lượng mưa (cột, mm) ở Mỹ Tho (Tiền Giang) theo tháng. Số liệu từng tháng ghi rõ trên biểu đồ và bảng dưới."
+    :"Biểu đồ nhiệt độ (cột, °C) và lượng mưa (đường, mm) ở Hà Nội theo tháng. Số liệu từng tháng ghi rõ trên biểu đồ và bảng dưới.";
   return '<figure class="visual">'+s+'<div class="datagrid">'+cells+'</div>'+
-    '<figcaption>Biểu đồ nhiệt độ (cột, °C) và lượng mưa (đường, mm) ở Hà Nội theo tháng. Số liệu từng tháng ghi rõ trên biểu đồ và bảng dưới.</figcaption></figure>';
+    '<figcaption>'+cap+'</figcaption></figure>';
 }
 function mapSVG(){
   return '<figure class="visual"><svg viewBox="0 0 640 400" role="img" aria-label="Sơ đồ vị trí địa lí Việt Nam">'+
@@ -301,7 +332,8 @@ function riverSVG(kind){
   '</svg><figcaption>'+cap+'</figcaption></figure>';
 }
 function visualHTML(v){
-  if(v==="chart")return chartSVG();
+  if(v==="chart")return chartSVG("hn");
+  if(v==="chartMT")return chartSVG("mt");
   if(v==="map")return mapSVG();
   if(v==="hong"||v==="thubon"||v==="mekong")return riverSVG(v);
   return "";
